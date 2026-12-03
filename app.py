@@ -2,7 +2,7 @@
 app.py — Simulasi Prediksi Kesuksesan Pemasaran Produk (Naive Bayes)
 
 Aplikasi ini TIDAK melatih model. Model dimuat dari berkas pickle hasil
-notebook Naive_Bayes_Pemasaran.ipynb (model/model_naive_bayes.pkl).
+notebook Kelompok2_Naive_Bayes_Pemasaran.ipynb (model/model_naive_bayes.pkl).
 
 Jalankan:  streamlit run app.py
 """
@@ -36,7 +36,7 @@ def muat_model(path: Path) -> dict:
 
 
 if not PATH_MODEL.exists():
-    st.error("Berkas model belum ada. Jalankan notebook **Naive_Bayes_Pemasaran.ipynb** sampai selesai "
+    st.error("Berkas model belum ada. Jalankan notebook **Kelompok2_Naive_Bayes_Pemasaran.ipynb** sampai selesai "
              f"agar terbentuk `{PATH_MODEL.relative_to(Path(__file__).parent)}`.")
     st.stop()
 

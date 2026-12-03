@@ -131,8 +131,8 @@ Berkas `model/model_naive_bayes.pkl` menggunakan format serialisasi Python `pick
 
 | No | NIM | Nama | Peran |
 | :---: | :--- | :--- | :--- |
-| 1 | [2408561001] | [Nayla Lareina Widyastuti Seregar] | [Peran Anggota 1] |
-| 2 | [2408561004] | [Si Ngurah Putu Juliarta] | [Peran Anggota 2] |
-| 3 | [2408561025] | [I Wayan Yudhiastara Sudarmawan] | [Peran Anggota 3] |
-| 4 | [2408561049] | [I Gusti Ayu Titania Pramesti Maharani] | [Peran Anggota 4] |
-| 5 | [2408561114] | [I Putu Wahyu Eka Saputra] | [Peran Anggota 5] |
+| 1 | 2408561001 | Nayla Lareina Widyastuti Seregar | Narasi notebook: identitas, daftar isi, pengantar bagian, dan interpretasi hasil |
+| 2 | 2408561004 | Si Ngurah Putu Juliarta | Ketua kelompok: koordinasi tugas, implementasi model dan aplikasi, review, serta integrasi (merge) seluruh branch |
+| 3 | 2408561025 | I Wayan Yudhiastara Sudarmawan | Antarmuka aplikasi: panduan penggunaan, tooltip, dan interpretasi hasil di app.py |
+| 4 | 2408561049 | I Gusti Ayu Titania Pramesti Maharani | Kerapian repositori: tema Streamlit, .gitignore, dan lisensi MIT |
+| 5 | 2408561114 | I Putu Wahyu Eka Saputra | Dokumentasi README: metode, panduan instalasi, dan ringkasan hasil |
