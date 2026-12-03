@@ -1,0 +1,17 @@
+# Konfigurasi Tema dan Server Streamlit
+
+[theme]
+# Tema terang yang bersih dan profesional
+primaryColor = "#2b6cb0"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f7fafc"
+textColor = "#1a202c"
+font = "sans serif"
+
+[server]
+# Menjalankan Streamlit dalam mode headless (tanpa membuka browser secara otomatis di lingkungan server)
+headless = true
+
+[browser]
+# Mematikan pengumpulan statistik penggunaan
+gatherUsageStats = false

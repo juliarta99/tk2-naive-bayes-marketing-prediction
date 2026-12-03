@@ -2,7 +2,7 @@
 app.py — Simulasi Prediksi Kesuksesan Pemasaran Produk (Naive Bayes)
 
 Aplikasi ini TIDAK melatih model. Model dimuat dari berkas pickle hasil
-notebook Naive_Bayes_Pemasaran.ipynb (model/model_naive_bayes.pkl).
+notebook Kelompok2_Naive_Bayes_Pemasaran.ipynb (model/model_naive_bayes.pkl).
 
 Jalankan:  streamlit run app.py
 """
@@ -19,7 +19,11 @@ import streamlit as st
 PATH_MODEL = Path(__file__).parent / "model" / "model_naive_bayes.pkl"
 WARNA = alt.Scale(domain=["Berhasil", "Tidak Berhasil"], range=["#2b6cb0", "#dd6b20"])
 
-st.set_page_config(page_title="Simulasi Naive Bayes Pemasaran", page_icon="📊", layout="wide")
+st.set_page_config(
+    page_title="Simulasi Naive Bayes Pemasaran",
+    page_icon=":material/analytics:",
+    layout="wide",
+)
 
 
 # ---------------------------------------------------------------------------
@@ -32,7 +36,7 @@ def muat_model(path: Path) -> dict:
 
 
 if not PATH_MODEL.exists():
-    st.error("Berkas model belum ada. Jalankan notebook **Naive_Bayes_Pemasaran.ipynb** sampai selesai "
+    st.error("Berkas model belum ada. Jalankan notebook **Kelompok2_Naive_Bayes_Pemasaran.ipynb** sampai selesai "
              f"agar terbentuk `{PATH_MODEL.relative_to(Path(__file__).parent)}`.")
     st.stop()
 
@@ -67,7 +71,7 @@ def semua_kombinasi() -> pd.DataFrame:
 
 
 # ---------------------------------------------------------------------------
-# Sidebar: informasi model
+# Sidebar: informasi model & tentang
 # ---------------------------------------------------------------------------
 st.sidebar.header("Model yang Dipakai")
 st.sidebar.caption(f"`{PATH_MODEL.name}`")
@@ -83,9 +87,27 @@ c2.metric("Akurasi LOOCV", f"{M['evaluasi']['akurasi_loocv']:.0%}")
 tampil_pecahan = st.sidebar.toggle("Tampilkan angka sebagai pecahan", value=True)
 st.sidebar.caption("Untuk mengubah data atau α, edit notebook lalu jalankan ulang agar pickle diperbarui.")
 
+st.sidebar.divider()
+st.sidebar.header("Tentang")
+st.sidebar.markdown(
+    "**Pemodelan dan Simulasi**\n\n"
+    "Kelompok 2\n\n"
+    "Program Studi Informatika, FMIPA\n"
+    "Universitas Udayana"
+)
+st.sidebar.markdown("[Repositori GitHub](https://github.com/juliarta99/tk2-naive-bayes-marketing-prediction.git)")
+
 # ---------------------------------------------------------------------------
-st.title("📊 Simulasi Naive Bayes")
+st.title("Simulasi Naive Bayes")
 st.markdown("**Prediksi Kesuksesan Pemasaran Produk berdasarkan Iklan dan Harga**")
+
+with st.expander("Cara menggunakan aplikasi"):
+    st.markdown(
+        "1. **Atur skenario pemasaran** pada tab **Simulasi Prediksi** dengan memilih status **Iklan** dan tingkat **Harga** produk.\n"
+        "2. **Amati hasil prediksi** berupa kelas keputusan, nilai probabilitas posterior, dan interpretasi kecenderungan hasil pemasaran.\n"
+        "3. **Gunakan simulasi batch** di bagian bawah tab pertama apabila ingin menguji dan mengunduh hasil prediksi untuk beberapa produk sekaligus.\n"
+        "4. **Pelajari rincian model** melalui tab **Parameter Model** (prior dan likelihood) serta tab **Evaluasi** (peta kombinasi, LOOCV, dan sensitivitas alpha)."
+    )
 
 tab1, tab2, tab3 = st.tabs(["1 · Simulasi Prediksi", "2 · Parameter Model", "3 · Evaluasi"])
 
@@ -95,15 +117,47 @@ tab1, tab2, tab3 = st.tabs(["1 · Simulasi Prediksi", "2 · Parameter Model", "3
 with tab1:
     st.subheader("Masukkan rencana pemasaran produk berikutnya")
     c1, c2 = st.columns(2)
-    iklan = c1.radio("Apakah produk diiklankan?", DOMAIN["Iklan"], horizontal=True)
-    harga = c2.radio("Tingkat harga produk", DOMAIN["Harga"], horizontal=True)
+    iklan = c1.radio(
+        "Apakah produk diiklankan?",
+        DOMAIN["Iklan"],
+        horizontal=True,
+        help="Pilih 'Ya' jika produk dipromosikan melalui kampanye iklan, atau 'Tidak' jika tanpa iklan.",
+    )
+    harga = c2.radio(
+        "Tingkat harga produk",
+        DOMAIN["Harga"],
+        horizontal=True,
+        help="Pilih kategori harga jual produk yang direncanakan (Rendah, Sedang, atau Tinggi).",
+    )
     x = {"Iklan": iklan, "Harga": harga}
     s, post, pred = skor(x), posterior(x), prediksi(x)
 
     m1, m2, m3 = st.columns(3)
-    m1.metric("Prediksi", pred)
-    m2.metric("P(Berhasil | X)", f"{post['Berhasil']:.2%}")
-    m3.metric("P(Tidak Berhasil | X)", f"{post['Tidak Berhasil']:.2%}")
+    m1.metric(
+        "Prediksi",
+        pred,
+        help="Kelas keputusan akhir yang dipilih berdasarkan nilai skor posterior terbesar.",
+    )
+    m2.metric(
+        "P(Berhasil | X)",
+        f"{post['Berhasil']:.2%}",
+        help="Probabilitas posterior bahwa strategi pemasaran akan berhasil untuk kombinasi input terpilih.",
+    )
+    m3.metric(
+        "P(Tidak Berhasil | X)",
+        f"{post['Tidak Berhasil']:.2%}",
+        help="Probabilitas posterior bahwa strategi pemasaran tidak berhasil untuk kombinasi input terpilih.",
+    )
+
+    if pred == "Berhasil":
+        st.success(
+            f"Peluang berhasil mencapai {post['Berhasil']:.2%}, sehingga rencana pemasaran ini cenderung berhasil."
+        )
+    else:
+        st.warning(
+            f"Peluang berhasil hanya {post['Berhasil']:.2%} (peluang tidak berhasil {post['Tidak Berhasil']:.2%}), "
+            "sehingga rencana pemasaran ini cenderung tidak berhasil."
+        )
 
     st.altair_chart(
         alt.Chart(pd.DataFrame({"Kelas": KELAS, "Probabilitas": [post[c] for c in KELAS]})).mark_bar().encode(
@@ -201,3 +255,9 @@ with tab3:
         y=alt.Y("P(Berhasil|X):Q", scale=alt.Scale(domain=[0, 1]), title="P(Berhasil | X)"), color="Kombinasi:N")
     batas = alt.Chart(pd.DataFrame({"y": [0.5]})).mark_rule(strokeDash=[4, 4], color="grey").encode(y=alt.Y("y:Q", title=None))
     st.altair_chart((garis + batas).properties(height=320), width="stretch")
+
+# ---------------------------------------------------------------------------
+# Footer
+# ---------------------------------------------------------------------------
+st.divider()
+st.caption("Simulasi Naive Bayes Pemasaran Produk | Kelompok 2 — Informatika, Universitas Udayana")
