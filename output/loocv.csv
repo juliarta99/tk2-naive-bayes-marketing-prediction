@@ -1,0 +1,5 @@
+Data ke-,Iklan,Harga,Aktual,Skor B,Skor TB,P(Berhasil|X),Prediksi,Benar
+1,Ya,Rendah,Berhasil,1/18,1/15,0.45454545454545453,Tidak Berhasil,False
+2,Tidak,Tinggi,Tidak Berhasil,1/30,1/18,0.37500000000000006,Tidak Berhasil,True
+3,Ya,Sedang,Berhasil,1/18,1/30,0.625,Berhasil,True
+4,Tidak,Rendah,Tidak Berhasil,1/15,1/18,0.5454545454545454,Berhasil,False

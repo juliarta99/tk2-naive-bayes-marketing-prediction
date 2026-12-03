@@ -1,0 +1,9 @@
+# notebook
+jupyter
+scikit-learn>=1.4
+matplotlib
+# notebook + aplikasi
+pandas>=2.1
+numpy
+streamlit>=1.40
+altair>=5

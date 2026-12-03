@@ -1,0 +1,7 @@
+Iklan,Harga,Skor Berhasil,Skor Tidak Berhasil,Prediksi
+Ya,Rendah,0.25,0.0,Berhasil
+Ya,Sedang,0.25,0.0,Berhasil
+Ya,Tinggi,0.0,0.0,Tidak dapat ditentukan
+Tidak,Rendah,0.0,0.25,Tidak Berhasil
+Tidak,Sedang,0.0,0.0,Tidak dapat ditentukan
+Tidak,Tinggi,0.0,0.25,Tidak Berhasil
